@@ -1,0 +1,945 @@
+/* =============================================
+   Matisse · Editorial Warmth
+   for Baseline — Complete System v1.1
+   ============================================= */
+
+/* ── Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap');
+
+
+/* ══════════════════════════════════════════════
+   1. Palette & Accent Variables
+   ══════════════════════════════════════════════ */
+
+:root {
+  --m-vermilion: #C03828;
+  --m-cobalt:    #2E6A9F;
+  --m-ochre:     #C4913A;
+  --m-viridian:  #5A8265;
+  --m-carbon:    #1A1919;
+  --m-mid:       #2E2B2A;
+  --m-muted:     #726D67;
+  --m-faint:     #B3ADA7;
+  --m-cream:     #F8F7F4;
+  --m-panel:     #EDE9E2;
+
+  --interactive-accent:       #C03828;
+  --interactive-accent-hover: #A82E20;
+  --color-accent:             #C03828;
+  --color-accent-1:           #A82E20;
+  --color-accent-2:           #D44030;
+}
+
+
+/* ══════════════════════════════════════════════
+   2. Typography — Font Stack & Scale
+   ══════════════════════════════════════════════ */
+
+body {
+  --font-text:          'Spectral', 'Source Han Serif SC VF', 'Noto Serif CJK SC', 'LXGW WenKai', serif;
+  --font-interface:     'DM Sans', 'PingFang SC', 'Source Han Sans SC', 'Noto Sans SC', sans-serif;
+  --font-monospace:     'Sarasa Mono SC', 'Cascadia Code', 'JetBrains Mono', monospace;
+  --font-text-size:     16px;
+  --line-height-normal: 1.85;
+  --line-height-tight:  1.35;
+  --line-height-code:   1.65;
+
+  /* Inline code color via CSS variables (overrides Baseline --code-normal) */
+  --code-normal:        #2E6A9F;
+  --code-background:    rgba(46, 106, 159, 0.09);
+}
+
+
+/* ══════════════════════════════════════════════
+   Background
+   ══════════════════════════════════════════════ */
+
+.workspace-leaf-content[data-type="markdown"] .cm-scroller,
+.markdown-reading-view .markdown-rendered {
+  background-color: var(--m-cream);
+}
+
+
+/* ══════════════════════════════════════════════
+   3. Headers
+   ══════════════════════════════════════════════ */
+
+/* H1 — Vermilion, page anchor — Spectral (content voice) */
+.markdown-rendered h1,
+.cm-line .cm-header.cm-header-1 {
+  color: var(--m-vermilion) !important;
+  font-family: var(--font-text) !important;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* H2 — Carbon, section divider — Spectral */
+.markdown-rendered h2 {
+  color: var(--m-carbon) !important;
+  font-family: var(--font-text) !important;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  border-bottom: 1.5px solid rgba(192, 56, 40, 0.16);
+  padding-bottom: 5px;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+}
+.cm-line .cm-header.cm-header-2 {
+  color: var(--m-carbon) !important;
+  font-family: var(--font-text) !important;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* H3 — Warm mid, subsection — Spectral */
+.markdown-rendered h3 {
+  color: var(--m-mid) !important;
+  font-family: var(--font-text) !important;
+  font-weight: 600;
+  margin-top: 1.8em;
+  margin-bottom: 0.4em;
+}
+.cm-line .cm-header.cm-header-3 {
+  color: var(--m-mid) !important;
+  font-family: var(--font-text) !important;
+  font-weight: 600;
+}
+
+/* H4 — lowest true heading — DM Sans / PingFang SC (sans registers the level shift) */
+.markdown-rendered h4 {
+  color: var(--m-muted) !important;
+  font-family: var(--font-interface) !important;
+  font-weight: 600;
+  font-size: 0.95em !important;
+  letter-spacing: 0.01em;
+  margin-top: 1.5em;
+  margin-bottom: 0.3em;
+}
+.cm-line .cm-header.cm-header-4 {
+  color: var(--m-muted) !important;
+  font-family: var(--font-interface) !important;
+  font-weight: 600;
+  font-size: 0.95em !important;
+  letter-spacing: 0.01em;
+}
+
+/* H5 — category label — uppercase, weighted */
+.markdown-rendered h5 {
+  color: var(--m-faint) !important;
+  font-family: var(--font-interface) !important;
+  font-weight: 600;
+  font-size: 0.78em !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 1.2em;
+  margin-bottom: 0.25em;
+}
+.cm-line .cm-header.cm-header-5 {
+  color: var(--m-faint) !important;
+  font-family: var(--font-interface) !important;
+  font-weight: 600;
+  font-size: 0.78em !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* H6 — soft annotation label — lighter, no uppercase */
+.markdown-rendered h6 {
+  color: var(--m-faint) !important;
+  font-family: var(--font-interface) !important;
+  font-weight: 400;
+  font-size: 0.78em !important;
+  letter-spacing: 0;
+  margin-top: 1.2em;
+  margin-bottom: 0.25em;
+}
+.cm-line .cm-header.cm-header-6 {
+  color: var(--m-faint) !important;
+  font-family: var(--font-interface) !important;
+  font-weight: 400;
+  font-size: 0.78em !important;
+  letter-spacing: 0;
+}
+
+
+/* ══════════════════════════════════════════════
+   4. Inline Text Elements
+   ══════════════════════════════════════════════ */
+
+/* Bold */
+.markdown-rendered strong,
+.cm-s-obsidian .cm-strong {
+  color: var(--m-vermilion) !important;
+  font-weight: 700;
+}
+
+/* Italic */
+.markdown-rendered em,
+.cm-s-obsidian .cm-em {
+  color: var(--m-cobalt) !important;
+  font-style: italic;
+}
+
+/* Bold + Italic — vermilion wins, italic posture carries nuance */
+.markdown-rendered strong em,
+.markdown-rendered em strong,
+.cm-s-obsidian .cm-strong.cm-em {
+  color: var(--m-vermilion) !important;
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Highlight ==text== — ochre warm wash */
+.markdown-rendered mark,
+.cm-s-obsidian .cm-highlight {
+  background: rgba(196, 145, 58, 0.18) !important;
+  color: var(--m-carbon) !important;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* Strikethrough — text fades to faint */
+.markdown-rendered del,
+.cm-s-obsidian .cm-strikethrough {
+  color: var(--m-faint) !important;
+  text-decoration-color: var(--m-faint);
+}
+
+/* Internal links */
+.internal-link,
+.cm-hmd-internal-link {
+  color: var(--m-vermilion) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(192, 56, 40, 0.28) !important;
+}
+.internal-link:hover {
+  border-bottom-color: var(--m-vermilion) !important;
+}
+
+/* External links */
+.markdown-rendered a.external-link {
+  color: var(--m-vermilion) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(192, 56, 40, 0.28) !important;
+}
+.markdown-rendered a.external-link::after {
+  content: "↗";
+  font-size: 0.7em;
+  vertical-align: super;
+  margin-left: 1px;
+  opacity: 0.5;
+}
+.markdown-rendered a.external-link:hover {
+  border-bottom-color: var(--m-vermilion) !important;
+}
+
+/* Unresolved (broken) links — faint, dashed */
+.is-unresolved {
+  color: var(--m-faint) !important;
+  border-bottom: 1px dashed rgba(179, 173, 167, 0.5) !important;
+}
+
+/* Footnote reference in body */
+.markdown-rendered .footnote-ref a,
+.markdown-rendered sup a {
+  color: var(--m-vermilion) !important;
+  font-size: 0.75em;
+  vertical-align: super;
+  border-bottom: none !important;
+}
+
+
+/* ══════════════════════════════════════════════
+   5. Inline Code
+   ══════════════════════════════════════════════ */
+
+/* Reading view */
+.markdown-reading-view :not(pre) > code,
+.markdown-rendered :not(pre) > code {
+  background: rgba(46, 106, 159, 0.09) !important;
+  color: var(--m-cobalt) !important;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 0.87em;
+  font-family: var(--font-monospace);
+}
+
+/* Editor — code text */
+.cm-s-obsidian span.cm-inline-code {
+  background: rgba(46, 106, 159, 0.09) !important;
+  color: var(--m-cobalt) !important;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 0.87em;
+}
+
+/* Editor — backtick formatting characters */
+.cm-s-obsidian span.cm-formatting-code {
+  color: rgba(46, 106, 159, 0.4) !important;
+  background: rgba(46, 106, 159, 0.09) !important;
+}
+
+
+/* ══════════════════════════════════════════════
+   6. Code Blocks
+   ══════════════════════════════════════════════ */
+
+.markdown-rendered pre {
+  background: #EDEBE6 !important;
+  border-radius: 6px;
+  padding: 16px 20px;
+  border: none !important;
+}
+
+.markdown-rendered pre code {
+  background: transparent !important;
+  color: var(--m-mid) !important;
+  font-family: var(--font-monospace);
+  font-size: 0.88em;
+  line-height: var(--line-height-code);
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Editor live code block lines */
+.HyperMD-codeblock {
+  background: #EDEBE6 !important;
+  font-family: var(--font-monospace);
+  font-size: 0.88em;
+  line-height: var(--line-height-code);
+}
+
+
+/* ══════════════════════════════════════════════
+   7. Lists
+   ══════════════════════════════════════════════ */
+
+/* Unordered — bullet in Vermilion */
+.markdown-rendered ul > li::marker {
+  color: var(--m-vermilion);
+}
+
+/* Ordered — numbers in Faint */
+.markdown-rendered ol > li::marker {
+  color: var(--m-faint);
+}
+
+/* Task list — unchecked */
+.markdown-rendered .task-list-item-checkbox {
+  border: 1.5px solid var(--m-faint) !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+}
+
+/* Task list — checked state */
+.markdown-rendered .task-list-item.is-checked .task-list-item-checkbox {
+  background: var(--m-vermilion) !important;
+  border-color: var(--m-vermilion) !important;
+}
+
+/* Checked item text fades to faint (no strikethrough needed) */
+.markdown-rendered .task-list-item.is-checked {
+  color: var(--m-faint) !important;
+  text-decoration: none !important;
+}
+
+/* List spacing */
+.markdown-rendered ul,
+.markdown-rendered ol {
+  margin: 0.5em 0;
+}
+.markdown-rendered li + li {
+  margin-top: 0.3em;
+}
+
+
+/* ══════════════════════════════════════════════
+   8. Tags — pill style
+   ══════════════════════════════════════════════ */
+
+/* Reading view — a.tag 是单个完整元素，正常 pill */
+a.tag,
+.multi-select-pill {
+  background: rgba(192, 56, 40, 0.07) !important;
+  color: var(--m-vermilion) !important;
+  border-radius: 100px !important;
+  padding: 2px 9px !important;
+  font-family: var(--font-interface) !important;
+  font-weight: 500 !important;
+  font-size: 0.83em !important;
+  letter-spacing: 0.01em !important;
+  text-decoration: none !important;
+}
+
+/* Editor — begin (#) 和 end (标签名) 拼成一个 pill */
+.cm-hashtag.cm-hashtag-begin {
+  background: rgba(192, 56, 40, 0.07) !important;
+  color: var(--m-vermilion) !important;
+  border-radius: 100px 0 0 100px !important;
+  padding: 2px 2px 2px 8px !important;
+  font-family: var(--font-interface) !important;
+  font-weight: 500 !important;
+  font-size: 0.83em !important;
+}
+
+/* 中间段 — 含 _ / 的 tag 会多出一个不带 begin/end 的 span，如 #A_B 中的 A_ */
+.cm-hashtag:not(.cm-hashtag-begin):not(.cm-hashtag-end) {
+  background: rgba(192, 56, 40, 0.07) !important;
+  color: var(--m-vermilion) !important;
+  border-radius: 0 !important;
+  padding: 2px 0 !important;
+  font-family: var(--font-interface) !important;
+  font-weight: 500 !important;
+  font-size: 0.83em !important;
+}
+
+.cm-hashtag.cm-hashtag-end {
+  background: rgba(192, 56, 40, 0.07) !important;
+  color: var(--m-vermilion) !important;
+  border-radius: 0 100px 100px 0 !important;
+  padding: 2px 8px 2px 2px !important;
+  font-family: var(--font-interface) !important;
+  font-weight: 500 !important;
+  font-size: 0.83em !important;
+}
+
+
+/* ══════════════════════════════════════════════
+   9. Blockquote
+   ══════════════════════════════════════════════ */
+
+.markdown-rendered blockquote {
+  border-left: 3px solid var(--m-vermilion) !important;
+  background: rgba(192, 56, 40, 0.028);
+  color: var(--m-muted);
+  border-radius: 0 4px 4px 0;
+  padding: 8px 16px;
+  font-style: normal;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+}
+
+
+/* ══════════════════════════════════════════════
+   11. Tables — Native Markdown
+   ══════════════════════════════════════════════ */
+
+.markdown-rendered table {
+  font-family: var(--font-interface);
+  font-size: 0.9em;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.markdown-rendered table th {
+  color: var(--m-faint) !important;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  border: none !important;
+  border-bottom: 1.5px solid rgba(192, 56, 40, 0.15) !important;
+  padding: 7px 12px;
+  text-align: left;
+}
+
+.markdown-rendered table td {
+  padding: 7px 12px;
+  border: none !important;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+.markdown-rendered table tr:hover td {
+  background: rgba(192, 56, 40, 0.025);
+}
+
+
+/* ══════════════════════════════════════════════
+   12. Images
+   ══════════════════════════════════════════════ */
+
+.markdown-rendered img,
+.markdown-rendered .image-embed img {
+  display: block;
+  max-width: 100%;
+  border-radius: 6px;
+  border: 0.5px solid rgba(0, 0, 0, 0.07);
+  margin: 1.5rem auto;
+}
+
+/* Image caption — italic em paragraph immediately after image */
+.markdown-rendered img + em,
+.markdown-rendered figcaption {
+  display: block;
+  font-family: var(--font-interface);
+  font-size: 0.8em;
+  color: var(--m-faint);
+  text-align: center;
+  margin-top: 6px;
+  font-style: italic;
+}
+
+
+/* ══════════════════════════════════════════════
+   13. Embeds & Transclusions
+   ══════════════════════════════════════════════ */
+
+.markdown-rendered .internal-embed .markdown-embed-content {
+  border-left: 2px solid rgba(192, 56, 40, 0.2) !important;
+  background: rgba(192, 56, 40, 0.015);
+  border-radius: 0 6px 6px 0;
+  padding: 8px 16px 8px 20px;
+  margin: 12px 0;
+}
+
+.markdown-rendered .internal-embed .markdown-embed-title {
+  color: var(--m-faint) !important;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  font-family: var(--font-interface);
+}
+
+
+/* ══════════════════════════════════════════════
+   14. Frontmatter / Properties Panel (Obsidian 1.4+)
+   ══════════════════════════════════════════════ */
+
+.metadata-container {
+  background: transparent !important;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.07) !important;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+}
+
+.metadata-property-key,
+.metadata-property-key input {
+  font-family: var(--font-interface) !important;
+  font-size: 0.75em !important;
+  color: var(--m-faint) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500 !important;
+}
+
+.metadata-property-value,
+.metadata-property-value input {
+  font-family: var(--font-interface) !important;
+  font-size: 0.9em !important;
+  color: var(--m-carbon) !important;
+}
+
+/* Date type values — Cobalt */
+.metadata-property[data-property-type="date"] .metadata-property-value,
+.metadata-property[data-property-type="datetime"] .metadata-property-value {
+  color: var(--m-cobalt) !important;
+}
+
+/* Raw YAML frontmatter in editor */
+.cm-s-obsidian .cm-hmd-frontmatter {
+  font-family: var(--font-monospace);
+  color: var(--m-muted) !important;
+}
+
+.cm-s-obsidian .cm-hmd-frontmatter.cm-atom,
+.cm-s-obsidian .cm-hmd-frontmatter.cm-property {
+  color: var(--m-cobalt) !important;
+}
+
+.cm-s-obsidian .cm-hmd-frontmatter.cm-string {
+  color: var(--m-muted) !important;
+}
+
+/* YAML delimiters --- */
+.cm-s-obsidian .cm-hmd-frontmatter.cm-def {
+  color: var(--m-faint) !important;
+}
+
+
+/* ══════════════════════════════════════════════
+   15. Dataview
+   ══════════════════════════════════════════════ */
+
+/* 整个 field 容器 — .dataview.inline-field 是 Dataview 0.5.68 实际的复合类名 */
+.dataview.inline-field {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  background: rgba(46, 106, 159, 0.08) !important;
+  border: 0.5px solid rgba(46, 106, 159, 0.22) !important;
+  border-radius: 4px !important;
+  padding: 0 7px !important;
+  margin: 0 2px !important;
+  vertical-align: baseline !important;
+  font-size: 0.8em !important;
+  font-family: var(--font-interface) !important;
+  line-height: 1.6 !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+/* field key */
+.dataview.inline-field-key {
+  color: rgba(46, 106, 159, 0.65) !important;
+  font-weight: 500 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* key 后面的分隔点 */
+.dataview.inline-field-key::after {
+  content: " ·";
+  color: rgba(46, 106, 159, 0.35);
+  font-weight: 400;
+}
+
+/* field value */
+.dataview.inline-field-value,
+.dataview.inline-field-standalone-value {
+  color: var(--m-cobalt) !important;
+  background: transparent !important;
+  padding: 0 !important;
+  font-weight: 500 !important;
+}
+
+/* ── Dataview inline query = expr（如果有用到） ── */
+.cm-s-obsidian .dataview.inline-query {
+  background: rgba(46, 106, 159, 0.08) !important;
+  color: var(--m-cobalt) !important;
+  border-radius: 3px !important;
+  padding: 1px 5px !important;
+  font-family: var(--font-monospace) !important;
+  font-size: 0.85em !important;
+  text-transform: none !important;
+}
+
+/* Inline rendered result — data chip (Dataview 0.5.68) */
+.markdown-rendered code.dataview-inline-query,
+.dataview-result-inline-query,
+.dataview.inline-query + span,
+.markdown-rendered .dataview-result-inline {
+  background: rgba(46, 106, 159, 0.07);
+  border: 0.5px solid rgba(46, 106, 159, 0.2);
+  color: var(--m-cobalt);
+  border-radius: 4px;
+  padding: 1px 8px;
+  font-size: 0.85em;
+  font-family: var(--font-interface);
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+/* Dataview list results */
+.markdown-rendered .dataview-result-list-ul,
+.markdown-rendered .dataview-result-list-ol {
+  font-family: var(--font-interface);
+}
+
+.markdown-rendered .dataview-result-list-ul > li::marker {
+  color: var(--m-vermilion);
+}
+
+/* Dataview table */
+.markdown-rendered .dataview.table-view-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9em;
+  font-family: var(--font-interface);
+}
+
+.markdown-rendered .dataview.table-view-table th {
+  color: var(--m-faint);
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  border-bottom: 1.5px solid rgba(192, 56, 40, 0.15);
+  padding: 6px 12px;
+  text-align: left;
+}
+
+.markdown-rendered .dataview.table-view-table td {
+  padding: 7px 12px;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.06);
+  color: var(--m-carbon);
+  vertical-align: top;
+}
+
+.markdown-rendered .dataview.table-view-table tr:hover td {
+  background: rgba(192, 56, 40, 0.025);
+}
+
+
+/* ══════════════════════════════════════════════
+   16. Horizontal Rules
+   ══════════════════════════════════════════════ */
+
+.markdown-rendered hr {
+  border: none !important;
+  border-top: 1px solid rgba(192, 56, 40, 0.12) !important;
+  margin: 28px 0;
+}
+
+
+/* ══════════════════════════════════════════════
+   17. Footnotes
+   ══════════════════════════════════════════════ */
+
+/* Reference superscript in body */
+.markdown-rendered .footnote-ref a,
+.markdown-rendered sup a {
+  color: var(--m-vermilion) !important;
+  font-size: 0.75em;
+  vertical-align: super;
+  border-bottom: none !important;
+  text-decoration: none !important;
+}
+
+/* Footnote block at bottom of note */
+.markdown-rendered .footnotes {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 16px;
+  margin-top: 32px;
+  font-size: 0.85em;
+  color: var(--m-muted);
+  font-family: var(--font-interface);
+}
+
+
+/* ══════════════════════════════════════════════
+   18. Math (LaTeX)
+   ══════════════════════════════════════════════ */
+
+.math.math-inline {
+  color: var(--m-mid);
+  background: transparent;
+}
+
+.math.math-block {
+  background: rgba(46, 106, 159, 0.04);
+  border-radius: 4px;
+  padding: 12px 20px;
+  color: var(--m-mid);
+}
+
+
+/* ══════════════════════════════════════════════
+   19. UI Chrome
+   ══════════════════════════════════════════════ */
+
+/* Cursor */
+.cm-cursor {
+  border-left-color: var(--m-vermilion) !important;
+}
+
+/* Text selection */
+::selection {
+  background: rgba(192, 56, 40, 0.12) !important;
+}
+
+/* Search match highlight — Ochre (distinct from ==highlight==) */
+.search-result-file-matched-text,
+.cm-s-obsidian .cm-search-match,
+.cm-s-obsidian .cm-search-match.cm-string {
+  background: rgba(196, 145, 58, 0.25) !important;
+  color: inherit !important;
+  border-radius: 2px;
+}
+
+/* Scrollbars — minimal, warm */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--m-faint);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--m-muted);
+}
+
+/* Sidebar / file tree */
+.nav-file-title {
+  color: var(--m-carbon);
+}
+.nav-folder-title-content {
+  color: var(--m-mid);
+  font-weight: 500;
+}
+.nav-file-title.is-active {
+  background: rgba(192, 56, 40, 0.08) !important;
+  color: var(--m-vermilion) !important;
+}
+.nav-file-title:hover,
+.nav-folder-title:hover {
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Tab bar */
+.workspace-tab-header {
+  font-family: var(--font-interface);
+  font-size: 12px;
+}
+.workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title {
+  color: var(--m-faint);
+}
+.workspace-tab-header.is-active {
+  background: var(--m-cream) !important;
+}
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--m-carbon);
+}
+
+
+/* ══════════════════════════════════════════════
+   20. Reading Experience — Layout
+   ══════════════════════════════════════════════ */
+
+.markdown-preview-view .markdown-rendered {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.markdown-reading-view .markdown-preview-sizer {
+  padding: 32px 48px;
+}
+
+.cm-editor .cm-content {
+  padding: 32px 48px;
+}
+
+.markdown-rendered p {
+  margin-bottom: 1em;
+}
+
+
+/* ══════════════════════════════════════════════
+   Callouts — Matisse Semantic System
+   ══════════════════════════════════════════════ */
+
+/* Base reset */
+.callout {
+  border-left-width: 3px !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  border-radius: 0 6px 6px 0 !important;
+  padding: 12px 16px !important;
+}
+
+/* Note / Info / Abstract / Summary / TLDR / Tip / Hint — Cobalt */
+.callout[data-callout="note"],
+.callout[data-callout="info"],
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="tldr"],
+.callout[data-callout="tip"],
+.callout[data-callout="hint"] {
+  border-left-color: var(--m-cobalt) !important;
+  background: rgba(46, 106, 159, 0.05) !important;
+  --callout-color: 46, 106, 159;
+}
+
+/* Warning / Caution / Attention / Question / Help / FAQ / Todo — Ochre */
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"],
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"],
+.callout[data-callout="todo"] {
+  border-left-color: var(--m-ochre) !important;
+  background: rgba(196, 145, 58, 0.06) !important;
+  --callout-color: 196, 145, 58;
+}
+
+/* Danger / Error / Failure / Bug / Important — Vermilion */
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="failure"],
+.callout[data-callout="fail"],
+.callout[data-callout="missing"],
+.callout[data-callout="bug"],
+.callout[data-callout="important"] {
+  border-left-color: var(--m-vermilion) !important;
+  background: rgba(192, 56, 40, 0.05) !important;
+  --callout-color: 192, 56, 40;
+}
+
+/* Success / Check / Done — Viridian */
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+  border-left-color: var(--m-viridian) !important;
+  background: rgba(90, 130, 101, 0.05) !important;
+  --callout-color: 90, 130, 101;
+}
+
+/* Quote / Cite / Example — Warm gray */
+.callout[data-callout="quote"],
+.callout[data-callout="cite"],
+.callout[data-callout="example"] {
+  border-left-color: var(--m-faint) !important;
+  background: rgba(179, 173, 167, 0.07) !important;
+  --callout-color: 113, 109, 103;
+}
+
+/* Callout title — color follows type via --callout-color */
+.callout .callout-title {
+  color: rgba(var(--callout-color), 1) !important;
+  font-family: var(--font-interface);
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Callout content */
+.callout .callout-content {
+  font-size: 0.93em;
+  line-height: 1.7;
+  color: var(--m-muted);
+  font-family: var(--font-interface);
+}
+
+/* ── Inline Title（文件名标题） ── */
+.inline-title {
+  color: var(--m-vermilion) !important;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-family: var(--font-text);
+}
+
+/* 编辑器模式的 Inline Title */
+.cm-line.cm-title {
+  color: var(--m-vermilion) !important;
+  font-weight: 700;
+}
+
+/* ── Dataview inline result 修正（0.5.68） ── */
+/* Baseline 对 .dataview span 有自己的样式，直接覆盖 */
+.markdown-rendered p .dataview.inline-query,
+.markdown-rendered li .dataview.inline-query {
+  background: rgba(46, 106, 159, 0.08) !important;
+  color: var(--m-cobalt) !important;
+  border: 0.5px solid rgba(46, 106, 159, 0.2) !important;
+  border-radius: 4px !important;
+  padding: 1px 7px !important;
+  font-size: 0.82em !important;
+  font-family: var(--font-interface) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;   /* 关掉 Baseline 可能加的 uppercase */
+  vertical-align: middle !important;
+}
+
+/* ── Baseline theme adds a ::before bar on blockquote; hide it (Matisse uses border-left instead) ── */
+.markdown-rendered blockquote::before,
+.markdown-rendered blockquote::after {
+  display: none !important;
+  content: none !important;
+}

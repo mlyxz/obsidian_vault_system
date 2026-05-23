@@ -1,0 +1,8 @@
+.DS_Store
+.obsidian/
+*.swp
+.vscode/
+.idea/
+
+# Demo videos — embedded via GitHub web upload, not committed to the repo
+assets/*.mov
